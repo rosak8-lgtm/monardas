@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "hvac/scorecard",
     "hvac/free-pilot",
     "hvac/follow-up-playbook",
+    "resources/hvac-weekly-estimate-review.html",
     ...Object.keys(commercialPages),
     ...Object.keys(pages),
   ].map((path) => ({
