@@ -166,3 +166,16 @@ test("weekly review has a direct commercial entry, correct canonical and no sign
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "subscribe to the free newsletter" })).toHaveAttribute("href", /^https:\/\/monardas-hvac-growth-revenue-recovery\.kit\.com\/0e27c069e8\?/);
 });
+
+
+test("homepage has one concise and accurate search description", async ({ page }) => {
+  await page.goto("/");
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveCount(1);
+  const value = (await description.getAttribute("content")) ?? "";
+  expect(value.length).toBeGreaterThanOrEqual(100);
+  expect(value.length).toBeLessThanOrEqual(160);
+  expect(value).toContain("U.S. HVAC contractors");
+  expect(value).toContain("30-day free pilot");
+  expect(value).toContain("up to 25 eligible quotes");
+});
