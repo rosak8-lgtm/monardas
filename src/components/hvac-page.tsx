@@ -141,6 +141,8 @@ export function HVACPage() {
             <Button href="/hvac/free-pilot">Apply for Free 30-Day Founder Pilot</Button>
             <Button href="/hvac/scorecard" secondary>Free 3-Minute Follow-Up Check</Button>
             <Button href="/hvac/demo" secondary>Try Free Interactive Demo</Button>
+            <Button href="/hvac/follow-up-playbook" secondary>Read the Free Follow-Up Playbook</Button>
+            <Button href="/resources/hvac-weekly-estimate-review.html" secondary>Print the 15-Minute Weekly Review</Button>
             <Button href={pilotHref} secondary>Get a Free Estimate Recovery Assessment</Button>
             <Button href="#system" secondary>See How It Works</Button>
             <Button href={MONARDAS_HVAC_WHATSAPP_URL} secondary>Chat with MONARDAS on WhatsApp</Button>
