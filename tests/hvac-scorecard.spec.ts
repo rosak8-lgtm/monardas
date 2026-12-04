@@ -143,7 +143,7 @@ test("sitemap XML exposes unique canonical priority routes and the weekly review
   expect(parsed.root).toBe("urlset");
   expect(parsed.namespace).toBe("http://www.sitemaps.org/schemas/sitemap/0.9");
   expect(new Set(parsed.locations).size).toBe(parsed.locations.length);
-  const required = ["/", "/hvac", "/hvac/free-pilot", "/hvac/scorecard", "/hvac/follow-up-playbook", "/resources/hvac-weekly-estimate-review.html"];
+  const required = ["/", "/hvac", "/hvac/free-pilot", "/hvac/scorecard", "/hvac/follow-up-playbook", "/resources/hvac-weekly-estimate-review"];
   expect(parsed.locations).toEqual(expect.arrayContaining(required.map((path) => new URL(path, "https://monardas.com").href)));
   for (const address of parsed.locations) {
     const url = new URL(address);
@@ -151,7 +151,7 @@ test("sitemap XML exposes unique canonical priority routes and the weekly review
     expect(url.search + url.hash).toBe("");
   }
   for (const path of required) {
-    const result = await page.request.get(path);
+    const result = await page.request.get(path, { maxRedirects: 0 });
     expect(result.status(), path).toBe(200);
   }
 });
@@ -159,10 +159,10 @@ test("sitemap XML exposes unique canonical priority routes and the weekly review
 test("weekly review has a direct commercial entry, correct canonical and no signup gate", async ({ page }) => {
   await page.goto("/hvac");
   await expect(page.locator('a[href="/hvac/follow-up-playbook"]').first()).toBeVisible();
-  await page.locator('a[href="/resources/hvac-weekly-estimate-review.html"]').first().click();
-  await expect(page).toHaveURL(/\/resources\/hvac-weekly-estimate-review\.html$/);
+  await page.locator('a[href="/resources/hvac-weekly-estimate-review"]').first().click();
+  await expect(page).toHaveURL(/\/resources\/hvac-weekly-estimate-review$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("15-minute weekly estimate review");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://monardas.com/resources/hvac-weekly-estimate-review.html");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://monardas.com/resources/hvac-weekly-estimate-review");
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "subscribe to the free newsletter" })).toHaveAttribute("href", /^https:\/\/monardas-hvac-growth-revenue-recovery\.kit\.com\/0e27c069e8\?/);
 });
