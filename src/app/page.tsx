@@ -9,7 +9,7 @@ import styles from "./home-conversion.module.css";
 
 export const metadata = pageMetadata(
   "HVAC Estimate Follow-Up & Revenue Recovery",
-  "MONARDAS helps U.S. residential HVAC contractors organize follow-up on unsold replacement estimates. Apply for a limited founder-supported 30-day free pilot or explore a fictional interactive demo.",
+  "MONARDAS helps U.S. HVAC contractors follow up on unsold replacement estimates. Apply for a limited 30-day free pilot covering up to 25 eligible quotes.",
   "/",
 );
 
