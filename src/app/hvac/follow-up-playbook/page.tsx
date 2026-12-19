@@ -25,6 +25,7 @@ export default function FollowUpPlaybook() {
         <div className="button-row">
           <Link href="/hvac/scorecard?utm_source=playbook&utm_medium=onsite">Take the free 3-minute check</Link>
           <a href="/resources/hvac-estimate-review.csv">Get the free estimate review worksheet</a>
+          <Link href="/resources/hvac-weekly-estimate-review" prefetch={false}>Print the 15-minute weekly review agenda</Link>
         </div>
       </section>
       <section className="container section" aria-label="Five-step follow-up workflow">
